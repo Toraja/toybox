@@ -167,7 +167,7 @@ require("keymap.which-key-helper").register_for_ftplugin({
 	},
 	[todo_priority_prefix_key .. "r"] = {
 		rhs = 'lua require("checkmate").remove_metadata("priority")',
-		opts = { desc = "TODO priority high" },
+		opts = { desc = "TODO remove priority" },
 	},
 	[todo_prefix_key .. "s"] = {
 		rhs = 'lua require("checkmate").toggle_metadata("started")',
