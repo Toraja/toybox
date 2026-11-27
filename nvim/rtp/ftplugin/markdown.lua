@@ -141,7 +141,7 @@ require("keymap.which-key-helper").register_for_ftplugin({
 local name = vim.api.nvim_buf_get_name(0)
 if name:sub(-#".todo.md") == ".todo.md" then
 	local todo_prefix_key = "t"
-	local todo_priority_prefix_key = todo_prefix_key .. "r"
+	local todo_priority_prefix_key = todo_prefix_key .. "p"
 	require("keymap.which-key-helper").register_for_ftplugin({
 		[todo_prefix_key .. "c"] = {
 			rhs = 'lua require("checkmate").toggle("cancelled"); require("checkmate").remove_metadata("done")',
@@ -151,13 +151,13 @@ if name:sub(-#".todo.md") == ".todo.md" then
 			rhs = 'lua require("checkmate").toggle_metadata("done")',
 			opts = { desc = "TODO done" },
 		},
+		[todo_prefix_key .. "g"] = {
+			rhs = 'lua require("checkmate").toggle("in_progress"); require("checkmate").remove_metadata("done")',
+			opts = { desc = "TODO in progress" },
+		},
 		[todo_prefix_key .. "h"] = {
 			rhs = 'lua require("checkmate").toggle("on_hold"); require("checkmate").remove_metadata("done")',
 			opts = { desc = "TODO on hold" },
-		},
-		[todo_prefix_key .. "p"] = {
-			rhs = 'lua require("checkmate").toggle("in_progress"); require("checkmate").remove_metadata("done")',
-			opts = { desc = "TODO in progress" },
 		},
 		[todo_priority_prefix_key .. "h"] = {
 			rhs = 'lua require("checkmate").add_metadata("priority", "high")',
@@ -175,9 +175,17 @@ if name:sub(-#".todo.md") == ".todo.md" then
 			rhs = 'lua require("checkmate").remove_metadata("priority")',
 			opts = { desc = "TODO remove priority" },
 		},
+		[todo_prefix_key .. "r"] = {
+			rhs = 'lua require("checkmate").remove()',
+			opts = { desc = "TODO remove" },
+		},
 		[todo_prefix_key .. "s"] = {
 			rhs = 'lua require("checkmate").toggle_metadata("started")',
 			opts = { desc = "TODO started" },
+		},
+		[todo_prefix_key .. "t"] = {
+			rhs = 'lua require("checkmate").create()',
+			opts = { desc = "TODO create" },
 		},
 		[todo_prefix_key .. "u"] = {
 			rhs = 'lua require("checkmate").toggle("unchecked"); require("checkmate").remove_metadata("done")',
