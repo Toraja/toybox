@@ -163,6 +163,8 @@ return {
 								end
 
 								for _, f in ipairs(chosen_files) do
+									-- Remove search:// prefix from the file path which is added by yazi when the file is opened from rg search results.
+									f = f:gsub("^search://.-//", "/")
 									vim.cmd(string.format("%s %s", cmd, f))
 								end
 							end,
