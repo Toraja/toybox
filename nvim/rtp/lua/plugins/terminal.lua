@@ -150,6 +150,8 @@ return {
 								end
 								local chosen_files = vim.fn.readfile(yazi_chooser_file)
 								os.remove(yazi_chooser_file)
+								-- Toggleterm buffer must to be closed for `edit` command to work
+								require("toggleterm.ui").close(term)
 								if #chosen_files == 0 then
 									vim.notify("Chooser file is empty", vim.log.levels.WARN, { title = "yazi" })
 									return
@@ -159,9 +161,6 @@ return {
 								if cmd == nil then
 									return
 								end
-
-								-- Toggleterm buffer must to be closed for `edit` command to work
-								require("toggleterm.ui").close(term)
 
 								for _, f in ipairs(chosen_files) do
 									vim.cmd(string.format("%s %s", cmd, f))
