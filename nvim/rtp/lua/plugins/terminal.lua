@@ -141,9 +141,13 @@ return {
 								end
 								if yazi_chooser_file_stat.type ~= "file" then
 									vim.notify(
-										string.format("yazi chooser file %s is not a file", yazi_chooser_file),
-										vim.log.levels.WARN
+										string.format(
+											"Unable to read yazi chooser file %s. It is not a file",
+											yazi_chooser_file
+										),
+										vim.log.levels.ERROR
 									)
+									return
 								end
 								local chosen_files = vim.fn.readfile(yazi_chooser_file)
 								os.remove(yazi_chooser_file)
