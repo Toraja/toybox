@@ -47,7 +47,6 @@ function get_buf_open_command()
 		local c = vim.fn.getcharstr()
 		if c == "" or c == "" then
 			popup:unmount()
-			os.remove(yazi_chooser_file)
 			return
 		end
 
