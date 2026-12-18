@@ -67,7 +67,7 @@ function M.setup(opts)
 		M.yank_or_clip(vim.fn.expand("%:t:r"))
 	end, { desc = "Yank buffer's simple name" })
 	vim.keymap.set("n", "ypc", function()
-		M.yank_or_clip(vim.fn.expand("%:t:r"))
+		M.yank_or_clip(vim.uv.cwd())
 	end, { desc = "Yank cwd" })
 	vim.keymap.set("n", "ypR", function()
 		if not require("git").is_inside_work_tree() then
