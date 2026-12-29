@@ -1,4 +1,3 @@
----
 # See https://github.com/jesseduffield/lazygit/blob/master/pkg/config/user_config.go for the yaml keys
 gui:
   expandFocusedSidePanel: true
@@ -8,8 +7,8 @@ keybinding:
   universal:
     prevPage: "<c-b>"
     nextPage: "<c-f>"
-    prevItem: "<c-p>"
-    nextItem: "<c-n>"
+    prevItem: ["<c-p>", k]
+    nextItem: ["<c-n>", j]
     # Alt key is not supported
     # scrollUpMain-alt1: "<A-k>"
     # scrollDownMain-alt1: "<A-j>"
@@ -20,7 +19,10 @@ os:
   # Command for tmux is modified as the original one hangs a bit after copying
   copyToClipboardCmd: >
     if string match --regex '^tmux' "$TERM"
+
         tmux set-buffer -w "{{text}}"
     else
+
         printf "\033]52;c;$(echo {{text}} | base64 | string trim)\a" > /dev/tty
     end
+
