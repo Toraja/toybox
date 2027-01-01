@@ -83,11 +83,13 @@ return {
 			]]
 			require("conform").setup({
 				formatters_by_ft = {
+					bash = { "shfmt" },
 					fish = { "fish_indent" },
 					go = { "goimports", "my_golines" },
 					lua = { "stylua" },
 					python = { "ruff_format" },
 					rust = { "rustfmt" },
+					sh = { "shfmt" },
 					toml = { "taplo" },
 					yaml = { "yamlfmt" },
 				},
